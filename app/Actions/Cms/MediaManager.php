@@ -52,7 +52,7 @@ class MediaManager
 
     public static function url(?string $path): ?string
     {
-        if ($path && preg_match('#^images/[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $path)) {
+        if ($path && preg_match('#^images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $path)) {
             return asset($path);
         }
         $upload = self::uploadPath($path);
@@ -84,7 +84,7 @@ class MediaManager
                     $obsolete[] = $record->getAttribute($column);
                     $path = null;
                     if (is_string($file)) {
-                        if (! preg_match('#^images/[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $file) || ! is_file(public_path($file)) || $column === 'file_path') {
+                        if (! preg_match('#^images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $file) || ! is_file(public_path($file)) || $column === 'file_path') {
                             throw new LogicException('Aset bawaan tidak valid.');
                         }
                         $path = $file;

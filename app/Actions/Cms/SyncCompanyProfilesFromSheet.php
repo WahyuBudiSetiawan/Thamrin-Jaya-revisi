@@ -53,6 +53,7 @@ class SyncCompanyProfilesFromSheet
         if (! $dryRun) {
             $this->syncSinarJayaPresentation();
             $this->syncDriveAssetGalleries();
+            $this->syncCertifications();
         }
 
         return $summary;
@@ -431,6 +432,12 @@ class SyncCompanyProfilesFromSheet
                 ['key' => 'drive-product-02', 'title' => 'Contoh produk kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-globalindo-product-02.webp', 'image_alt' => 'Contoh produk kemasan PT. Globalindo'],
                 ['key' => 'drive-product-03', 'title' => 'Contoh produk kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-globalindo-product-03.webp', 'image_alt' => 'Contoh produk kemasan PT. Globalindo'],
                 ['key' => 'drive-product-04', 'title' => 'Contoh produk kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-globalindo-product-04.webp', 'image_alt' => 'Contoh produk kemasan PT. Globalindo'],
+                ['key' => 'drive-product-juta', 'title' => 'Kemasan JUTA', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/16-utama-IMG_4582-edit.webp', 'image_alt' => 'Kemasan JUTA PT. Globalindo'],
+                ['key' => 'drive-product-paracetamol', 'title' => 'Kemasan Paracetamol', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/33-utama-IMG_4552-edit.webp', 'image_alt' => 'Kemasan Paracetamol PT. Globalindo'],
+                ['key' => 'drive-product-oatmeal', 'title' => 'Kemasan OatMeal', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/49-utama-IMG_4586-edit.webp', 'image_alt' => 'Kemasan OatMeal PT. Globalindo'],
+                ['key' => 'drive-product-netuno', 'title' => 'Kemasan NETUNO', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/54-utama-IMG_4597-edit.webp', 'image_alt' => 'Kemasan NETUNO PT. Globalindo'],
+                ['key' => 'drive-product-tuna-saku', 'title' => 'Kemasan Tuna Saku', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/429-navy3-IMG_0345-edit.webp', 'image_alt' => 'Kemasan Tuna Saku PT. Globalindo'],
+                ['key' => 'drive-product-fulhouse', 'title' => 'Kemasan Fulhouse', 'subtitle' => 'Produk', 'image_asset' => 'images/products/globalindo/444-navy3-IMG_0332-edit.webp', 'image_alt' => 'Kemasan Fulhouse PT. Globalindo'],
             ],
             'hte-rotopack' => [
                 ['key' => 'drive-machine-01', 'title' => 'Mesin dan proses produksi', 'subtitle' => 'Fasilitas', 'image_asset' => 'images/drive-hte-machine-01.webp', 'image_alt' => 'Mesin produksi PT. HTE Rotopack Indonesia'],
@@ -438,6 +445,10 @@ class SyncCompanyProfilesFromSheet
                 ['key' => 'drive-product-01', 'title' => 'Contoh kemasan fleksibel', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-hte-product-01.webp', 'image_alt' => 'Contoh kemasan fleksibel PT. HTE Rotopack Indonesia'],
                 ['key' => 'drive-product-02', 'title' => 'Contoh kemasan fleksibel', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-hte-product-02.webp', 'image_alt' => 'Contoh kemasan fleksibel PT. HTE Rotopack Indonesia'],
                 ['key' => 'drive-product-03', 'title' => 'Contoh kemasan fleksibel', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-hte-product-03.webp', 'image_alt' => 'Contoh kemasan fleksibel PT. HTE Rotopack Indonesia'],
+                ['key' => 'drive-product-film-merah', 'title' => 'Gulungan film merah', 'subtitle' => 'Produk', 'image_asset' => 'images/products/hte/IMG_4905-edit.webp', 'image_alt' => 'Gulungan film merah PT. HTE Rotopack Indonesia'],
+                ['key' => 'drive-product-dus-palet', 'title' => 'Dus di palet', 'subtitle' => 'Produk', 'image_asset' => 'images/products/hte/IMG_4911-edit.webp', 'image_alt' => 'Dus di palet PT. HTE Rotopack Indonesia'],
+                ['key' => 'drive-product-tumpukan-dus', 'title' => 'Tumpukan dus di palet', 'subtitle' => 'Produk', 'image_asset' => 'images/products/hte/IMG_4912-edit.webp', 'image_alt' => 'Tumpukan dus di palet PT. HTE Rotopack Indonesia'],
+                ['key' => 'drive-product-gulungan-film', 'title' => 'Gulungan film', 'subtitle' => 'Produk', 'image_asset' => 'images/products/hte/IMG_4924-edit.webp', 'image_alt' => 'Gulungan film PT. HTE Rotopack Indonesia'],
             ],
             'multipack' => [
                 ['key' => 'drive-factory-01', 'title' => 'Fasilitas produksi', 'subtitle' => 'Pabrik', 'image_asset' => 'images/drive-multipack-factory-01.webp', 'image_alt' => 'Fasilitas produksi PT. Multipack Thamrin Jaya'],
@@ -447,6 +458,9 @@ class SyncCompanyProfilesFromSheet
                 ['key' => 'drive-product-02', 'title' => 'Contoh produk karton box', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-multipack-product-02.webp', 'image_alt' => 'Contoh produk karton box PT. Multipack Thamrin Jaya'],
                 ['key' => 'drive-product-03', 'title' => 'Contoh produk karton box', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-multipack-product-03.webp', 'image_alt' => 'Contoh produk karton box PT. Multipack Thamrin Jaya'],
                 ['key' => 'drive-product-04', 'title' => 'Contoh produk karton box', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-multipack-product-04.webp', 'image_alt' => 'Contoh produk karton box PT. Multipack Thamrin Jaya'],
+                ['key' => 'drive-product-idul-fitri', 'title' => 'Kardus Idul Fitri', 'subtitle' => 'Produk', 'image_asset' => 'images/products/multipack/322-navy3-IMG_0422-edit.webp', 'image_alt' => 'Kardus Idul Fitri PT. Multipack Thamrin Jaya'],
+                ['key' => 'drive-product-octopus', 'title' => 'Kardus Octopus', 'subtitle' => 'Produk', 'image_asset' => 'images/products/multipack/366-navy3-IMG_0417-edit.webp', 'image_alt' => 'Kardus Octopus PT. Multipack Thamrin Jaya'],
+                ['key' => 'drive-product-kardus-kuning', 'title' => 'Kardus kuning', 'subtitle' => 'Produk', 'image_asset' => 'images/products/multipack/412-navy3-IMG_0408-edit.webp', 'image_alt' => 'Kardus kuning PT. Multipack Thamrin Jaya'],
             ],
             'top-printing' => [
                 ['key' => 'drive-factory-01', 'title' => 'Fasilitas produksi', 'subtitle' => 'Pabrik', 'image_asset' => 'images/drive-topprinting-factory-01.webp', 'image_alt' => 'Fasilitas produksi Top Printing Jaya'],
@@ -457,6 +471,11 @@ class SyncCompanyProfilesFromSheet
                 ['key' => 'drive-product-02', 'title' => 'Contoh hasil cetak dan kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-topprinting-product-02.webp', 'image_alt' => 'Contoh hasil cetak dan kemasan Top Printing Jaya'],
                 ['key' => 'drive-product-03', 'title' => 'Contoh hasil cetak dan kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-topprinting-product-03.webp', 'image_alt' => 'Contoh hasil cetak dan kemasan Top Printing Jaya'],
                 ['key' => 'drive-product-04', 'title' => 'Contoh hasil cetak dan kemasan', 'subtitle' => 'Produk', 'image_asset' => 'images/drive-topprinting-product-04.webp', 'image_alt' => 'Contoh hasil cetak dan kemasan Top Printing Jaya'],
+                ['key' => 'drive-product-idul-fitri', 'title' => 'Kartu Idul Fitri', 'subtitle' => 'Produk', 'image_asset' => 'images/products/top-printing/80-navy-IMG_0476-edit.webp', 'image_alt' => 'Kartu Idul Fitri Top Printing Jaya'],
+                ['key' => 'drive-product-clean-mom', 'title' => 'Kemasan Clean Mom', 'subtitle' => 'Produk', 'image_asset' => 'images/products/top-printing/125-navy2-IMG_0483-edit.webp', 'image_alt' => 'Kemasan Clean Mom Top Printing Jaya'],
+                ['key' => 'drive-product-wedding-dani-reantika', 'title' => 'Undangan Dani & Reantika', 'subtitle' => 'Produk', 'image_asset' => 'images/products/top-printing/314-navy3-IMG_0463-edit.webp', 'image_alt' => 'Undangan pernikahan Dani dan Reantika Top Printing Jaya'],
+                ['key' => 'drive-product-warung-teko', 'title' => 'Kemasan Warung Teko', 'subtitle' => 'Produk', 'image_asset' => 'images/products/top-printing/320-navy3-IMG_0458-edit.webp', 'image_alt' => 'Kemasan Warung Teko Top Printing Jaya'],
+                ['key' => 'drive-product-manov', 'title' => 'Kemasan MANOV', 'subtitle' => 'Produk', 'image_asset' => 'images/products/top-printing/330-navy3-IMG_0480-edit.webp', 'image_alt' => 'Kemasan MANOV Top Printing Jaya'],
             ],
         ];
     }
@@ -551,10 +570,49 @@ class SyncCompanyProfilesFromSheet
         }
     }
 
+
+    /**
+     * Activate the Maxtech certifications section and register the verified
+     * ISO 22000 + Halal Indonesia logos as a bundled asset.
+     */
+    private function syncCertifications(): void
+    {
+        $company = Company::with('site')->where('slug', 'maxtech')->first();
+        $page = $company?->site?->pages()->where('slug', 'about-us')->first();
+        $section = $page?->sections()->where('key', 'certifications')->first();
+        if (! $page || ! $section) {
+            return;
+        }
+
+        $asset = 'images/certifications/iso-22000-halal.webp';
+        if (! $this->isValidBundledAsset($asset)) {
+            return;
+        }
+
+        $section->update(['is_active' => true]);
+
+        SectionItem::updateOrCreate(
+            ['page_section_id' => $section->id, 'key' => 'iso-22000-halal'],
+            [
+                'title' => 'ISO 22000 & Halal Indonesia',
+                'body' => 'Sertifikasi ISO 22000 Food Safety Management System dan Halal Indonesia.',
+                'image_path' => $asset,
+                'image_alt' => 'Logo sertifikasi ISO 22000 dan Halal Indonesia',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+        );
+
+        $company->site->menus()->where('key', 'header')->first()?->items()
+            ->where('page_id', $page->id)
+            ->where('anchor', 'certifications')
+            ->update(['is_active' => true]);
+    }
+
     private function isValidBundledAsset(mixed $path): bool
     {
         return is_string($path)
-            && preg_match('#^images/[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $path) === 1
+            && preg_match('#^images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(webp|png|jpe?g|svg)$#D', $path) === 1
             && is_file(public_path($path));
     }
 
