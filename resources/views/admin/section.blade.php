@@ -16,7 +16,9 @@
 <x-field name="key" label="Key / anchor permanen" :value="$section->key" :readonly="$section->exists" required maxlength="100" hint="Huruf kecil, angka, tanda hubung. Harus unik pada halaman ini dan tidak dapat diganti setelah dibuat."/>
 <x-field name="title" label="Judul section" :value="$section->title" maxlength="255"/>
 <x-field name="subtitle" label="Subjudul section" :value="$section->subtitle" maxlength="1000"/>
-@if($source === 'manual' && in_array($type, ['about', 'history']))
+@if($source === 'manual' && $type === 'video')
+<x-field name="body" label="Path video MP4" :value="$section->body" required maxlength="255" hint="Path relatif di public/, contoh: videos/sinar-jaya-company-presentation.mp4."/>
+@elseif($source === 'manual' && in_array($type, ['about', 'history']))
 <x-field name="body" label="Isi profil / sejarah holding" type="textarea" :value="$section->body" maxlength="20000" hint="Teks biasa, bukan kode HTML."/>
 <x-field name="image" label="Gambar section" type="file" accept="image/jpeg,image/png,image/webp" hint="JPG, PNG, WebP; maksimal 5 MB."/>
 @if($section->image_path)<img class="upload-preview" src="{{ \App\Actions\Cms\MediaManager::url($section->image_path) }}" alt="Gambar section"><label class="checkbox-row"><input type="checkbox" name="remove_image" value="1" @checked(old('remove_image'))> Hapus gambar</label>@endif

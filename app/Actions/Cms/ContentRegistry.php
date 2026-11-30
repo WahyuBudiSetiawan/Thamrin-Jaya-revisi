@@ -16,7 +16,7 @@ class ContentRegistry
     /** Brand skins whose logos are drawn in dark ink and need a light surface; every other public site is dark. */
     public const LIGHT_SURFACE_TEMPLATES = ['default', 'globalindo', 'top-printing'];
 
-    public const TYPES = ['gateway', 'carousel', 'about', 'history', 'services', 'group', 'products', 'pillars', 'process', 'clients', 'capacity', 'csr', 'vision_mission', 'certifications', 'map', 'contact'];
+    public const TYPES = ['gateway', 'carousel', 'about', 'history', 'services', 'group', 'products', 'pillars', 'process', 'clients', 'capacity', 'csr', 'vision_mission', 'certifications', 'map', 'contact', 'video'];
 
     public static function validateSite(Site $site): void
     {
@@ -43,7 +43,7 @@ class ContentRegistry
     /** @return list<string> */
     public static function availableSectionTypes(bool $subsidiary): array
     {
-        return array_values(array_diff(self::TYPES, $subsidiary ? ['gateway'] : ['products', 'pillars', 'process']));
+        return array_values(array_diff(self::TYPES, $subsidiary ? ['gateway'] : ['products', 'pillars', 'process', 'video']));
     }
 
     public static function source(string $type, bool $subsidiary): string
@@ -52,6 +52,7 @@ class ContentRegistry
             'about', 'history', 'products', 'pillars', 'process' => $subsidiary ? 'company' : 'manual',
             'gateway', 'services', 'group' => 'relations',
             'map', 'contact' => 'contact_details',
+            'video' => 'manual',
             default => 'items',
         };
     }

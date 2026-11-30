@@ -62,12 +62,6 @@ $shapeBg = true;
 </div>
 </section>
 </main>
-<footer class="cms-footer"><div class="shell">
-<div class="cms-footer-main">
-<div class="cms-footer-about"><div class="cms-footer-brand">@if($footerLogo = \App\Actions\Cms\MediaManager::url($site->logo_path))<img class="cms-footer-logo" src="{{ $footerLogo }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}">@endif<strong>{{ $site->resolvedName() }}</strong></div>@if($site->footer_description)<p class="cms-copy">{{ $site->footer_description }}</p>@endif</div>
-@if($footerMenu)<nav class="cms-footer-links" aria-label="Navigasi footer"><span class="cms-footer-title">Jelajahi</span>@include('portal.dynamic-menu', ['nodes' => $footerMenu])</nav>@endif
-</div>
-<div class="cms-footer-legal"><span>© {{ date('Y') }} {{ $site->copyright_text ?: $site->resolvedName() }}</span></div>
-</div></footer>
+@include('portal.footer')
 @if($whatsapp)<a class="wa-float" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.1 3 3.5 8.6 3.5 15.5c0 2.5.7 4.8 1.9 6.8L3 29l6.9-2.3c1.9 1 4 1.6 6.1 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.7c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.1 1.4 1.3-4-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.7 10.2 5 16 5s10.6 4.7 10.6 10.5S21.8 25.7 16 25.7zm5.8-7.9c-.3-.2-1.9-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>@endif
 </body></html>

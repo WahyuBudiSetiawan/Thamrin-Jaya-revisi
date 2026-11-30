@@ -132,6 +132,11 @@ class PublicContent
         if ($section->type === 'map') {
             return blank($site->resolvedContactDetails()['map_query'] ?? null) && ! $this->demoMapPlaceholder($section, $site);
         }
+        if ($section->type === 'video') {
+            return blank($section->body)
+                || ! preg_match('#^videos/[A-Za-z0-9_-]+\.mp4$#D', $section->body)
+                || ! is_file(public_path($section->body));
+        }
         if (in_array($section->type, ['about', 'history'], true)) {
             $narrative = $this->narrative($section, $site);
 

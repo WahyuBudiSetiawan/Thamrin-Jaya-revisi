@@ -142,6 +142,18 @@ class AdminTest extends TestCase
         $this->assertNull($company->fresh()->banner_path);
     }
 
+    public function test_gateway_image_upload_and_removal(): void
+    {
+        Storage::fake('public');
+        $company = Company::factory()->create();
+        $this->actingAs($this->administrator())->put(route('admin.companies.update', $company), [...$this->companyData($company), 'gateway_image' => $this->image()])->assertSessionHasNoErrors();
+        $path = $company->fresh()->gateway_image_path;
+        Storage::disk('public')->assertExists($path);
+        $this->put(route('admin.companies.update', $company), [...$this->companyData($company), 'remove_gateway_image' => 1])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($path);
+        $this->assertNull($company->fresh()->gateway_image_path);
+    }
+
     public function test_inbox_filter_read_status_and_deletion(): void
     {
         $inquiry = Inquiry::factory()->create(['subject' => 'Target inquiry', 'message' => '<script>alert(1)</script>']);

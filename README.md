@@ -1,18 +1,50 @@
-# PT Thamrin Jaya Group
+# Portal PT Thamrin Jaya Group
 
-Portal company profile Laravel 13, Blade, Tailwind CSS 4, dan Vite. Enam unit bisnis memiliki profil, katalog produk, keunggulan, proses, dan inbox inquiry masing-masing. Database pengembangan menggunakan SQLite; migrasi juga menggunakan tipe yang kompatibel dengan MySQL.
+Portal profil perusahaan dan CMS untuk mengelola enam unit usaha PT Thamrin Jaya Group dalam satu tempat. Setiap unit memiliki halaman profil, katalog, proses, informasi kontak, dan pengelolaan inquiry masing-masing.
+
+## Pratinjau
+
+![Pratinjau halaman utama Portal PT Thamrin Jaya Group](docs/assets/homepage-preview.jpg)
+
+*Tampilan area hero halaman utama dari lingkungan lokal. Konten dan gambar dapat berubah sesuai data CMS.*
+
+## Fitur
+
+### Portal publik
+
+- Halaman utama sebagai pintu masuk ke enam unit usaha.
+- Profil perusahaan dengan layanan, produk, keunggulan, proses, galeri, serta informasi kontak.
+- Formulir inquiry yang terhubung ke unit usaha terkait.
+- Tampilan responsif untuk desktop dan perangkat seluler.
+
+### CMS administrator
+
+- Kelola profil, foto kartu, banner, warna identitas, status publikasi, serta kontak tiap unit.
+- Tambah dan susun katalog produk, keunggulan, proses, galeri aset, dan konten profil.
+- Kelola inbox inquiry: filter, baca, ubah status, balas melalui aplikasi email, atau hapus.
+- Kelola akun administrator dan ganti password.
+
+## Teknologi
+
+| Area | Teknologi |
+| --- | --- |
+| Backend | PHP 8.5, Laravel 13 |
+| Tampilan | Blade, Tailwind CSS 4 |
+| Asset bundling | Vite 8, Node.js 24 |
+| Database lokal | SQLite |
+| Database produksi | SQLite atau MySQL |
 
 ## Menjalankan proyek
+
+Gunakan PHP 8.5 dan Node.js 24 agar selaras dengan lingkungan yang digunakan untuk lock file.
 
 ```bash
 composer dev
 ```
 
-Buka http://localhost:8000. Portal berada di `/`, login di `/login`, dan CMS di `/admin`.
+Buka `http://localhost:8000`. Portal publik tersedia di `/`, login administrator di `/login`, dan CMS di `/admin`.
 
 ## Instalasi baru
-
-Lingkungan awal: PHP 8.5 dan Node.js 24. Gunakan versi yang sama untuk kompatibilitas dengan lock file.
 
 ```bash
 composer install
@@ -26,28 +58,27 @@ npm run build
 php artisan admin:create admin@example.com
 ```
 
-Perintah `admin:create` meminta password minimal 12 karakter dengan huruf dan angka. Gunakan alamat email administrator yang sebenarnya. Tidak ada pendaftaran publik atau password default. Opsi `--generate` membuat password acak dan menampilkannya sekali. Perintah menolak menimpa akun yang sudah ada.
+Ganti `admin@example.com` dengan alamat administrator yang sebenarnya. Perintah `admin:create` meminta password minimal 12 karakter yang berisi huruf dan angka. Opsi `--generate` membuat password acak dan menampilkannya satu kali. Perintah ini menolak menimpa akun yang sudah ada; tidak ada password default atau pendaftaran publik.
 
-Untuk membuat admin melalui seeder, isi `ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, dan `ADMIN_SEED_PASSWORD` pada `.env` lokal sebelum menjalankan `php artisan migrate --seed`. Password harus minimal 12 karakter, berisi huruf dan angka. Jika kedua nilai email dan password kosong, seeder melewati pembuatan admin. Seeder hanya berjalan di `local`/`testing`, tidak mengubah admin yang sudah ada, dan tidak menaikkan akun non-admin menjadi admin. Jangan commit kredensial ke repository. Gunakan salah satu cara pembuatan admin, bukan keduanya dengan email yang sama.
+Sebagai alternatif, admin dapat dibuat melalui seeder dengan mengisi `ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, dan `ADMIN_SEED_PASSWORD` pada `.env` sebelum menjalankan `php artisan migrate --seed`. Password harus minimal 12 karakter dan berisi huruf serta angka. Seeder hanya berjalan di lingkungan `local` atau `testing`, melewati pembuatan jika email dan password kosong, serta tidak mengubah atau menaikkan hak akses akun yang sudah ada. Jangan commit kredensial ke repository. Gunakan salah satu cara pembuatan admin, bukan keduanya dengan email yang sama.
 
-## Konten & CMS
+## Konten dan media
 
-- Dashboard: kelola enam perusahaan dan lihat ringkasan inquiry.
-- Profil & gateway: urutan kartu, slug, ringkasan, headline, foto/banner, warna identitas, status aktif, dan penanda konten contoh.
-- Kontak: email, telepon, jam operasional, alamat, nomor WhatsApp internasional, dan alamat/koordinat Google Maps.
-- Keunggulan, katalog, dan proses: tambah, edit, hapus, serta tentukan urutan tiap konten.
-- Inbox: filter berdasarkan perusahaan, status, atau pencarian; baca pesan, ubah status, balas lewat aplikasi email, atau hapus pesan.
-- Akun & keamanan: ganti password. Pemulihan password menggunakan email Laravel.
+Seeder menyediakan konten demonstrasi dan ilustrasi SVG lokal—bukan pengganti informasi resmi perusahaan. Beberapa informasi kontak sengaja kosong. Verifikasi dan perbarui materi melalui CMS sebelum digunakan untuk publikasi.
 
-Seeder menyediakan **konten demonstrasi** dan ilustrasi SVG lokal, bukan foto atau informasi resmi perusahaan. Isi kontak sengaja kosong. Ganti materi melalui CMS dan nonaktifkan penanda contoh setelah diverifikasi. Seeder tidak menimpa perusahaan yang sudah ada dengan slug yang sama.
-
-Upload menerima JPG, PNG, atau WebP maksimal 5 MB dan disimpan di disk `public`. Sesuaikan `upload_max_filesize` dan `post_max_size` PHP untuk menerima ukuran tersebut. File lama dibersihkan saat diganti atau dihapus. `public/storage` harus terhubung melalui `storage:link`.
+Upload gambar menerima JPG, PNG, atau WebP hingga 5 MB dan disimpan pada disk `public`. Sesuaikan `upload_max_filesize` dan `post_max_size` PHP bila diperlukan. Pastikan `public/storage` terhubung melalui `php artisan storage:link`. File lama dibersihkan saat media diganti atau dihapus.
 
 ## Email dan MySQL
 
-Lokal memakai `MAIL_MAILER=log`; tautan reset tercatat di `storage/logs/laravel.log`, bukan terkirim ke email. Untuk email sungguhan, atur mailer/SMTP dan `MAIL_FROM_ADDRESS` pada `.env`. Tetapkan `APP_URL` sesuai domain agar tautan reset benar.
+Untuk lingkungan lokal, `MAIL_MAILER=log` menulis tautan reset password ke `storage/logs/laravel.log`, bukan mengirimkannya. Untuk email sungguhan, konfigurasi mailer/SMTP dan `MAIL_FROM_ADDRESS` pada `.env`. Tetapkan `APP_URL` sesuai domain agar tautan yang dikirim benar.
 
-Untuk MySQL, buat database kosong dan atur `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` pada `.env`, lalu jalankan `php artisan migrate --seed`. Ini membuat struktur baru; tidak memindahkan data SQLite secara otomatis. MySQL belum diuji di lingkungan lokal ini.
+Untuk menggunakan MySQL, buat database kosong dan atur `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` pada `.env`, kemudian jalankan:
+
+```bash
+php artisan migrate --seed
+```
+
+Migrasi membuat struktur database baru; data SQLite tidak dipindahkan otomatis. MySQL belum diverifikasi di lingkungan lokal proyek ini.
 
 ## Pemeriksaan
 
@@ -57,6 +88,12 @@ vendor/bin/pint --format agent
 npm run build
 ```
 
-Tes mencakup portal enam unit, isolasi katalog, hak akses admin, autentikasi/reset password, pembatasan request, CRUD konten, upload, pemisahan inquiry, dan pengelolaan inbox.
+Tes mencakup portal unit usaha, isolasi katalog dan inquiry, hak akses administrator, autentikasi dan reset password, pembatasan request, CRUD konten, upload, serta pengelolaan inbox.
 
-Sebelum publikasi: ganti konten contoh, gunakan kontak resmi, konfigurasikan mailer/domain, aktifkan HTTPS, dan gunakan `APP_DEBUG=false`. Arahkan document root server ke direktori `public`.
+## Sebelum publikasi
+
+- Ganti seluruh konten demonstrasi dengan informasi dan kontak resmi yang telah diverifikasi.
+- Konfigurasikan database, mailer, domain, dan `APP_URL` untuk lingkungan produksi.
+- Gunakan HTTPS dan set `APP_DEBUG=false`.
+- Arahkan document root web server ke direktori `public`.
+- Jangan commit file `.env`, password, atau kredensial lain.

@@ -34,13 +34,15 @@ document.querySelectorAll('.layout-subsidiary [data-catalog-track]').forEach(tra
     const controls = catalog?.querySelector('[data-catalog-controls]');
     const previous = controls?.querySelector('[data-carousel-prev]');
     const next = controls?.querySelector('[data-carousel-next]');
-    if (!controls || !previous || !next) return;
+    const productFilter = catalog?.querySelector('[data-product-filter]');
+    if (!catalog || !controls || !previous || !next) return;
 
     const update = () => {
         controls.hidden = track.scrollWidth <= track.clientWidth + 1;
         previous.disabled = track.scrollLeft <= 1;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
     };
+
     const move = direction => {
         const firstCard = [...track.querySelectorAll('.cms-card')].find(card => !card.hidden);
         const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -56,12 +58,13 @@ document.querySelectorAll('.layout-subsidiary [data-catalog-track]').forEach(tra
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    catalog.querySelector('[data-product-filter]')?.addEventListener('change', () => {
+    productFilter?.addEventListener('change', () => {
         requestAnimationFrame(() => {
             track.scrollTo({ left: 0, behavior: 'instant' });
             update();
         });
     });
+
     update();
 });
 

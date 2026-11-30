@@ -1,22 +1,7 @@
 // Hero landing: foto perusahaan berganti halus (cross-fade) dengan zoom pelan. Tidak ada geser/carousel.
 const INTERVAL = 6500;
 
-// Angka ringkas menghitung naik sekali saat halaman dibuka.
-function countUp(el) {
-    const target = Number(el.dataset.count);
-    if (!Number.isFinite(target) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const start = performance.now();
-    const tick = now => {
-        const t = Math.min(1, (now - start) / 900);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) requestAnimationFrame(tick);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(tick);
-}
-
 function initHero(hero) {
-    hero.querySelectorAll('[data-count]').forEach(countUp);
     const slides = [...hero.querySelectorAll('[data-ph-slide]')];
     const dots = [...hero.querySelectorAll('[data-ph-dot]')];
     if (slides.length < 2) return;

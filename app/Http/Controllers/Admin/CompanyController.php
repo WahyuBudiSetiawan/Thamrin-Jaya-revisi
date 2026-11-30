@@ -82,7 +82,7 @@ class CompanyController extends Controller
 
         $data = $request->validated();
         $uploads = [];
-        foreach (['banner' => 'banner_path', 'about_image' => 'about_image_path'] as $input => $column) {
+        foreach (['banner' => 'banner_path', 'gateway_image' => 'gateway_image_path', 'about_image' => 'about_image_path'] as $input => $column) {
             if ($request->hasFile($input) || $request->boolean('remove_'.$input)) {
                 $uploads[$column] = $request->hasFile($input) ? $request->file($input) : null;
             }

@@ -7,6 +7,8 @@ $title = $page->meta_title ?: ($site->seo_title ?: $site->resolvedName());
 $description = $page->meta_description ?: ($site->seo_description ?: ($company?->summary ?? ''));
 $canonicalUrl = $onePage ? route('company.show', $company->slug) : $content->pageUrl($page);
 $heroSection = in_array($sections->first()?->type, ['gateway', 'group', 'carousel'], true) ? $sections->first() : null;
+$heroSlide = $heroSection?->items()->where('is_active', true)->orderBy('sort_order')->first();
+$heroImage = \App\Actions\Cms\MediaManager::url($heroSlide?->image_path) ?: \App\Actions\Cms\MediaManager::url($company?->banner_path);
 $luminance = function (string $hex): float {
     [$red, $green, $blue] = array_map(fn (string $channel): float => (hexdec($channel) / 255) <= .03928 ? (hexdec($channel) / 255) / 12.92 : ((hexdec($channel) / 255 + .055) / 1.055) ** 2.4, str_split(ltrim($hex, '#'), 2));
 
@@ -22,6 +24,7 @@ $socialLinks = collect($site->social_links ?? [])->filter(fn ($url): bool => $ur
 @if($preview)<meta name="robots" content="noindex,nofollow">@endif
 @if($og = \App\Actions\Cms\MediaManager::url($page->og_image_path ?: $site->logo_path))<meta property="og:image" content="{{ $og }}">@endif
 @if($favicon = \App\Actions\Cms\MediaManager::url($site->favicon_path))<link rel="icon" href="{{ $favicon }}">@endif
+@if($subsidiaryLayout && $heroImage)<link rel="preload" as="image" href="{{ $heroImage }}" fetchpriority="high">@endif
 @fonts
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
@@ -61,7 +64,7 @@ if ($subsidiaryLayout) {
 }
 @endphp
 @foreach($blocks as $block)
-<div class="cms-cluster cms-cluster-{{ $block['key'] }}" @if($block['id']) id="{{ $block['id'] }}" @endif>
+<div @class(['cms-cluster', 'cms-cluster-'.$block['key'], 'cms-deferred' => $heroSection && ! $loop->first]) @if($block['id']) id="{{ $block['id'] }}" @endif>
 @foreach($block['entries'] as $entry)
 @php($page = $entry['page'])
 @php($section = $entry['section'])
@@ -79,18 +82,7 @@ if ($subsidiaryLayout) {
 @endforeach
 @endif
 </main>
-<footer class="cms-footer"><div class="shell">
-<div class="cms-footer-main">
-<div class="cms-footer-about"><div class="cms-footer-brand">@if($footerLogo = \App\Actions\Cms\MediaManager::url($site->logo_path))<img class="cms-footer-logo" src="{{ $footerLogo }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}">@endif<strong>{{ $site->resolvedName() }}</strong></div>@if($site->footer_description)<p class="cms-copy">{{ $site->footer_description }}</p>@endif
-@if($socialLinks->isNotEmpty())<div class="cms-footer-social">@foreach($socialLinks as $label => $url)<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ ucfirst($label) }} ↗</a>@endforeach</div>@endif</div>
-@if($footerMenu)<nav class="cms-footer-links" aria-label="Navigasi footer"><span class="cms-footer-title">Jelajahi</span>@include('portal.dynamic-menu', ['nodes' => $footerMenu])</nav>@endif
-@if($contactEmail || !empty($contact['address']))<div class="cms-footer-contact"><span class="cms-footer-title">Kontak</span>
-@if($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@endif
-@if(!empty($contact['address']))<p class="cms-copy">{{ $contact['address'] }}</p>@endif
-</div>@endif
-</div>
-<div class="cms-footer-legal"><span>© {{ date('Y') }} {{ $site->copyright_text ?: $site->resolvedName() }}</span>@unless($subsidiaryLayout)<div class="cms-footer-phones">@foreach(['+62 821-3146-4648', '+62 811-3473-996', '+62 821-4164-8128'] as $groupPhone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $groupPhone) }}">{{ $groupPhone }}</a>@endforeach</div>@endunless</div>
-</div></footer>
+@include('portal.footer')
 @if($subsidiaryLayout)@include('portal.whatsapp-panel')
 @elseif($footerWhatsapp)<a class="wa-float" href="https://wa.me/{{ $footerWhatsapp }}?text={{ urlencode('Halo '.$site->resolvedName().', saya ingin bertanya lebih lanjut mengenai layanan Anda.') }}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp {{ $site->resolvedName() }}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.1 3 3.5 8.6 3.5 15.5c0 2.5.7 4.8 1.9 6.8L3 29l6.9-2.3c1.9 1 4 1.6 6.1 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.7c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.1 1.4 1.3-4-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.7 10.2 5 16 5s10.6 4.7 10.6 10.5S21.8 25.7 16 25.7zm5.8-7.9c-.3-.2-1.9-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>@endif
 </body></html>

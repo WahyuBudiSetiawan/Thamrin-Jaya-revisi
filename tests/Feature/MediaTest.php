@@ -34,10 +34,13 @@ class MediaTest extends TestCase
     public function test_url_resolver_supports_bundled_and_legacy_paths_without_unsafe_urls(): void
     {
         $this->assertSame(asset('images/globalindo.webp'), MediaManager::url('images/globalindo.webp'));
+        foreach (['images/products/globalindo/02-utama-IMG_4577-edit.webp', 'images/products/hte/IMG_4905-edit.webp', 'images/certifications/iso-22000-halal.webp'] as $path) {
+            $this->assertSame(asset($path), MediaManager::url($path));
+        }
         foreach (['products/a.png', 'storage/products/a.png', '/storage/products/a.png'] as $path) {
             $this->assertSame(url('/storage/products/a.png'), MediaManager::url($path));
         }
-        foreach (['../.env', 'media/../../.env', 'storage/media/../secret', 'https://evil.test/a.png', '//evil.test/a.png', 'media/%2e%2e/a.png', 'media/a\\b.png', 'images/../.env', 'javascript:alert(1)'] as $path) {
+        foreach (['../.env', 'media/../../.env', 'storage/media/../secret', 'https://evil.test/a.png', '//evil.test/a.png', 'media/%2e%2e/a.png', 'media/a\\b.png', 'images/../.env', 'images/products/../../.env', 'images/certifications/../.env', 'javascript:alert(1)'] as $path) {
             $this->assertNull(MediaManager::url($path));
         }
     }

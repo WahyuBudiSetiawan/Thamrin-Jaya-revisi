@@ -40,12 +40,14 @@ class CompanyRequest extends FormRequest
             'is_active' => ['sometimes', 'boolean'],
             'is_demo' => ['sometimes', 'boolean'],
             'banner' => MediaManager::imageRules(),
+            'gateway_image' => MediaManager::imageRules(),
             'about_image' => MediaManager::imageRules(),
             'remove_banner' => ['sometimes', 'boolean'],
+            'remove_gateway_image' => ['sometimes', 'boolean'],
             'remove_about_image' => ['sometimes', 'boolean'],
         ];
         if (! $company) {
-            foreach (['banner', 'about_image', 'remove_banner', 'remove_about_image', 'is_active'] as $field) {
+            foreach (['banner', 'gateway_image', 'about_image', 'remove_banner', 'remove_gateway_image', 'remove_about_image', 'is_active'] as $field) {
                 $rules[$field] = ['missing'];
             }
         }

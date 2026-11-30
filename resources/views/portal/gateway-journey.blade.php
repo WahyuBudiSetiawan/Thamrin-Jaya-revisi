@@ -9,22 +9,18 @@ $lastWord = count($words) > 1 ? array_pop($words) : null;
 <div class="journey-section" id="{{ $sectionAnchor ?? $section->key }}">
 @if($preview && !$section->is_active)<p class="demo-note shell">Section nonaktif</p>@endif
 @php
-$heroSlides = collect(config('portal_hero', []))->map(fn ($files, $slug) => ['slug' => $slug, 'files' => array_slice($files, 0, 3), 'data' => config('showcase.'.$slug)])
-    ->filter(fn ($slide) => $slide['data'])->values();
-$activeSlugs = \App\Models\Service::whereIn('slug', $heroSlides->pluck('slug'))->where('is_active', true)->pluck('slug')->all();
-$heroSlides = $heroSlides->filter(fn ($slide) => in_array($slide['slug'], $activeSlugs, true))->values();
 $photos = [
-    ['file' => 'depan', 'alt' => 'Gedung kantor dan pabrik tampak depan'],
-    ['file' => 'kerja', 'alt' => 'Operator bekerja di area mesin produksi'],
-    ['file' => 'depan1', 'alt' => 'Area depan pabrik dengan kanopi'],
-    ['file' => 'kerja1', 'alt' => 'Gudang penyimpanan produk'],
-    ['file' => 'room', 'alt' => 'Lobi gedung dengan tangga melingkar'],
+    ['file' => 'depan', 'alt' => 'Gedung PT Globalindo Thamrin Jaya dari sisi depan', 'width' => 1568, 'height' => 882],
+    ['file' => 'kerja', 'alt' => 'Tim mengoperasikan mesin cetak di area produksi', 'width' => 1568, 'height' => 1176],
+    ['file' => 'depan1', 'alt' => 'Area depan fasilitas produksi dengan kanopi', 'width' => 1568, 'height' => 1176],
+    ['file' => 'kerja1', 'alt' => 'Gudang dengan tumpukan kardus dan rak penyimpanan', 'width' => 1568, 'height' => 1176],
+    ['file' => 'room', 'alt' => 'Lobi gedung dengan tangga dan area tunggu', 'width' => 1568, 'height' => 1176],
 ];
 @endphp
 <section class="ph-hero" data-ph-hero aria-roledescription="carousel" aria-label="Galeri foto perusahaan">
 <div class="ph-slides" aria-hidden="true">
 @foreach($photos as $photo)
-<div @class(['ph-slide', 'is-active' => $loop->first]) data-ph-slide><img src="{{ asset('images/portal/'.$photo['file'].'.webp') }}" alt="" width="1920" height="1080" decoding="async" @if($loop->first) fetchpriority="high" @else loading="eager" @endif></div>
+<div @class(['ph-slide', 'is-active' => $loop->first]) data-ph-slide><img src="{{ asset('images/portal/'.$photo['file'].'.webp') }}" alt="" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" decoding="async" @if($loop->first) fetchpriority="high" @else fetchpriority="low" loading="lazy" @endif></div>
 @endforeach
 </div>
 <div class="ph-shade" aria-hidden="true"></div>
@@ -34,7 +30,7 @@ $photos = [
 <{{ $headingTag }} class="ph-title">Solusi kemasan <span>&amp; industri rokok</span> terpadu</{{ $headingTag }}>
 <i class="ph-line" aria-hidden="true"></i>
 <p>{{ $total ?: 6 }} perusahaan di bawah satu grup, melayani material rokok, kemasan cetak, mesin tembakau, serta karton dan converting untuk kebutuhan industri Anda.</p>
-<div class="ph-actions"><a class="ph-btn" href="#unit-usaha">Jelajahi unit usaha <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="ph-btn is-ghost" href="#achievement">Lihat pencapaian</a></div>
+<div class="ph-actions"><a class="ph-btn" href="#unit-usaha">Jelajahi unit usaha <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a><a class="ph-btn is-ghost" href="#facilities">Lihat fasilitas</a></div>
 </div>
 <div class="ph-side">
 <div class="ph-dots" role="group" aria-label="Pilih foto">@foreach($photos as $photo)<button type="button" @class(['is-active' => $loop->first]) data-ph-dot aria-label="Foto {{ $loop->iteration }}: {{ $photo['alt'] }}" @if($loop->first) aria-current="true" @endif></button>@endforeach</div>
@@ -42,27 +38,25 @@ $photos = [
 </div>
 </section>
 @php
-$ico = [
- 'award' => '<path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/>',
- 'box' => '<path d="M21 8v12H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
- 'factory' => '<path d="M2 20V8l6 4V8l6 4V4h4v16z"/><path d="M6 16h2M11 16h2M16 16h2"/>',
+$photoGallery = [
+    ['file' => 'depan', 'title' => 'Gedung Globalindo', 'description' => 'Area kantor dan fasilitas PT Globalindo Thamrin Jaya.'],
+    ['file' => 'kerja', 'title' => 'Aktivitas produksi', 'description' => 'Mesin cetak dan tim yang bekerja di area produksi.'],
+    ['file' => 'kerja1', 'title' => 'Area pergudangan', 'description' => 'Ruang penyimpanan produk dan material.'],
 ];
-$achievements = [
- ['icon' => 'factory', 'value' => $total, 'suffix' => '', 'label' => 'Unit usaha', 'photo' => 'kerja'],
- ['icon' => 'box', 'value' => max(1, $heroSlides->count()), 'suffix' => '', 'label' => 'Lini produk', 'photo' => 'kerja1'],
- ['icon' => 'award', 'value' => 30, 'suffix' => '+', 'label' => 'Tahun pengalaman (contoh)', 'photo' => 'depan1'],
-];
+$photosByFile = collect($photos)->keyBy('file');
 $clientUnits = $records->filter(fn ($unit) => $unit->site?->logo_path)->values();
 @endphp
-<section class="pa-section" id="achievement" aria-labelledby="achievement-title">
+<section class="pa-section" id="facilities" aria-labelledby="facilities-title">
 <div class="shell">
-<div class="pa-head" data-reveal><h2 id="achievement-title">Achievement</h2><p>Pencapaian kami dalam angka terus bertumbuh dari waktu ke waktu.</p></div>
+<div class="pa-head" data-reveal><h2 id="facilities-title">Sekilas fasilitas</h2><p>Dokumentasi gedung, aktivitas produksi, dan area pergudangan.</p></div>
 <div class="pa-grid">
-@foreach($achievements as $item)
-<article class="pa-card" data-reveal style="--pa-img:url('{{ asset('images/portal/'.$item['photo'].'.webp') }}')">
-<span class="pa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{!! $ico[$item['icon']] !!}</svg></span>
-<strong><span data-count="{{ $item['value'] }}">{{ $item['value'] }}</span>{{ $item['suffix'] }}</strong>
-<span class="pa-label">{{ $item['label'] }}</span>
+@foreach($photoGallery as $item)
+@php
+$photo = $photosByFile[$item['file']];
+@endphp
+<article class="pa-card" data-reveal>
+<img class="pa-photo" src="{{ asset('images/portal/'.$photo['file'].'.webp') }}" alt="" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" loading="lazy" decoding="async">
+<div class="pa-copy"><h3>{{ $item['title'] }}</h3><p>{{ $item['description'] }}</p></div>
 </article>
 @endforeach
 </div>
@@ -109,11 +103,11 @@ $clientUnits = $records->filter(fn ($unit) => $unit->site?->logo_path)->values()
 @php
 $accent = preg_match('/^#[a-fA-F0-9]{6}$/', $unit->site?->primary_color ?? '') ? $unit->site->primary_color : 'var(--red)';
 $logo = \App\Actions\Cms\MediaManager::url($unit->site?->logo_path);
-$photo = \App\Actions\Cms\MediaManager::url($unit->banner_path) ?: asset('images/'.$unit->illustration.'.svg');
+$photo = \App\Actions\Cms\MediaManager::url($unit->gateway_image_path ?: $unit->banner_path) ?: asset('images/'.$unit->illustration.'.svg');
 @endphp
 <article class="pg-card" id="company-{{ $unit->id }}" style="--c: {{ $accent }}; --n: {{ $loop->index % 3 }}" data-reveal>
 <div class="pg-photo"><img src="{{ $photo }}" alt="{{ $unit->sector }}" width="640" height="400" loading="lazy" decoding="async"></div>
-<div @class(['pg-logo', 'is-dark' => $unit->site?->appearance() !== 'light', 'has-larger-artwork' => in_array($unit->slug, ['multipack', 'hte-rotopack', 'maxtech', 'sinar-jaya'], true)])>@if($logo)<img src="{{ $logo }}" alt="{{ $unit->site->logo_alt ?: $unit->name }}" loading="lazy">@else<span aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($unit->short_name, 0, 2)) }}</span>@endif</div>
+<div @class(['pg-logo', 'is-dark' => $unit->site?->appearance() !== 'light'])>@if($logo)<img src="{{ $logo }}" alt="{{ $unit->site->logo_alt ?: $unit->name }}" loading="lazy">@else<span aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($unit->short_name, 0, 2)) }}</span>@endif</div>
 <div class="pg-body">
 <span class="pg-no" aria-hidden="true">{{ $pad($loop->iteration) }}</span>
 <span class="pg-sector">{{ $unit->sector }}</span>

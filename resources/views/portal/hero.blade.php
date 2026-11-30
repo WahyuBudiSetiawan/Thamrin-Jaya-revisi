@@ -16,7 +16,7 @@ $gxContact = $contactEmail ?: ($contact['phone'] ?? null);
 <div class="cms-hero-slide gx-slide" @if($gxBg) style="--gx-bg:url('{{ $gxBg }}')" @endif>
 <svg class="gx-ribbon" viewBox="0 0 420 460" aria-hidden="true" focusable="false"><path id="gx-ribbon-{{ $loop->index }}" d="M30 450C40 300 230 330 250 190S360 40 410 20" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><text><textPath href="#gx-ribbon-{{ $loop->index }}" startOffset="4%">{{ Str::upper($company?->sector ?: $site->resolvedName()) }} • {{ Str::upper($company?->short_name ?: '') }} • {{ Str::upper($company?->sector ?: '') }} •</textPath></text></svg>
 <aside class="gx-card">
-@if($gxLogo)<img class="gx-card-logo" src="{{ $gxLogo }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}">@endif
+@if($gxLogo)<img class="gx-card-logo" src="{{ $gxLogo }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}" @if($loop->first) decoding="async" @else fetchpriority="low" loading="lazy" decoding="async" @endif>@endif
 <p class="gx-card-title">{{ $gxParts[0] ?? '' }} <span aria-hidden="true">✱</span><br>{{ $gxParts[1] ?? '' }}<em>solusi untuk Anda</em></p>
 @if($gxContact)<span class="gx-pill">{{ $gxContact }}<i aria-hidden="true">↗</i></span>@endif
 </aside>
@@ -27,8 +27,8 @@ $gxContact = $contactEmail ?: ($contact['phone'] ?? null);
 @if($link = $content->link($item->link_url, $page, $preview))<div class="cms-hero-actions"><a class="button" href="{{ $link }}">{{ $item->link_label ?: 'Selengkapnya' }} <span aria-hidden="true">→</span></a></div>@endif
 </div>
 @php($gxIllustration = !$gxBg && $company && in_array($company->illustration, ['boxes', 'carton', 'pouch', 'machine', 'rolls', 'print'], true) ? asset('images/'.$company->illustration.'.svg') : null)
-@if($gxIllustration)<img class="gx-illustration" src="{{ $gxIllustration }}" alt="Ilustrasi bidang {{ $company->sector }}">@endif
-<div class="gx-photos" aria-hidden="true"><img src="{{ asset('images/products/'.$gxVisuals[0].'.webp') }}" alt="" loading="lazy"><img src="{{ asset('images/products/'.$gxVisuals[1].'.webp') }}" alt="" loading="lazy"></div>
+@if($gxIllustration)<img class="gx-illustration" src="{{ $gxIllustration }}" alt="Ilustrasi bidang {{ $company->sector }}" @if($loop->first) fetchpriority="high" decoding="async" @else fetchpriority="low" loading="lazy" decoding="async" @endif>@endif
+<div class="gx-photos" aria-hidden="true"><img src="{{ asset($gxVisuals[0]) }}" alt="" @if($loop->first) fetchpriority="high" decoding="async" @else fetchpriority="low" loading="lazy" decoding="async" @endif><img src="{{ asset($gxVisuals[1]) }}" alt="" @if($loop->first) decoding="async" @else fetchpriority="low" loading="lazy" decoding="async" @endif></div>
 </div>
 @empty
 <div class="cms-hero-slide gx-slide"><div class="cms-hero-copy gx-copy"><h1>{{ $section->title ?: $page->title }}</h1></div></div>
@@ -58,7 +58,7 @@ $gxContact = $contactEmail ?: ($contact['phone'] ?? null);
 </div>
 @php($image = \App\Actions\Cms\MediaManager::url($item->image_path) ?: \App\Actions\Cms\MediaManager::url($company?->banner_path))
 @php($illustration = $company && in_array($company->illustration, ['boxes', 'carton', 'pouch', 'machine', 'rolls', 'print'], true) ? asset('images/'.$company->illustration.'.svg') : null)
-@if($image || $illustration)<div class="shell cms-hero-visual"><img class="cms-hero-image" src="{{ $image ?: $illustration }}" alt="{{ $image ? ($item->image_alt ?: $item->title) : 'Ilustrasi bidang '.$company->sector }}" @if(!$loop->first) loading="lazy" @endif>@if(!$image)<span class="cms-image-label">Ilustrasi bidang</span>@endif</div>@endif
+@if($image || $illustration)<div class="shell cms-hero-visual"><img class="cms-hero-image" src="{{ $image ?: $illustration }}" alt="{{ $image ? ($item->image_alt ?: $item->title) : 'Ilustrasi bidang '.$company->sector }}" @if($loop->first) fetchpriority="high" decoding="async" @else fetchpriority="low" loading="lazy" decoding="async" @endif>@if(!$image)<span class="cms-image-label">Ilustrasi bidang</span>@endif</div>@endif
 </div>
 @empty
 <div class="cms-hero-slide"><div class="shell cms-hero-copy"><h1>{{ $section->title ?: $page->title }}</h1></div></div>

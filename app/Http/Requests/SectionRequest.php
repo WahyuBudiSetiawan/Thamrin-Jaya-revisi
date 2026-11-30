@@ -25,6 +25,7 @@ class SectionRequest extends FormRequest
         $subsidiary = $this->route('site')->company_id !== null;
         $type = is_string($this->input('type')) ? $this->input('type') : '';
         $manual = in_array($type, ['about', 'history'], true) && ! $subsidiary;
+        $video = $type === 'video' && $subsidiary;
         $types = ContentRegistry::availableSectionTypes($subsidiary);
         if ($section && ! $subsidiary && in_array($section->type, ['products', 'pillars', 'process'], true)) {
             $types[] = $section->type;
@@ -40,7 +41,7 @@ class SectionRequest extends FormRequest
             'sort_order' => ['required', 'integer', 'min:0', 'max:999'],
             'is_active' => ['sometimes', 'boolean'],
             'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
-            'body' => [$manual ? 'nullable' : 'missing', 'string', 'max:20000'],
+            'body' => [$video ? 'required' : ($manual ? 'nullable' : 'missing'), 'string', 'max:20000', ...($video ? ['regex:#^videos/[A-Za-z0-9_-]+\.mp4$#D'] : [])],
             'image' => $manual ? [...MediaManager::imageRules(), Rule::prohibitedIf($this->boolean('remove_image'))] : ['missing'],
             'remove_image' => [$manual ? 'sometimes' : 'missing', 'boolean'],
             'image_alt' => [$manual ? 'nullable' : 'missing', 'string', 'max:255'],

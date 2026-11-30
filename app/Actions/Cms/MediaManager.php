@@ -20,7 +20,7 @@ use Throwable;
 class MediaManager
 {
     public const COLUMNS = [
-        'companies' => ['banner_path', 'about_image_path'],
+        'companies' => ['banner_path', 'gateway_image_path', 'about_image_path'],
         'products' => ['image_path'],
         'process_steps' => ['image_path'],
         'sites' => ['logo_path', 'favicon_path'],

@@ -10,7 +10,9 @@ use App\Models\Service;
 use App\Models\Site;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
+use SplFileInfo;
 
 class DynamicPortalController extends Controller
 {
@@ -40,7 +42,7 @@ class DynamicPortalController extends Controller
         $site = Site::whereNull('company_id')->firstOrFail();
 
         return response()->view('portal.showcase', [
-            'site' => $site, 'service' => $service, 'showcase' => $showcase, 'units' => $content->services($site)->firstWhere('id', $service->id)?->companies ?? collect(),
+            'site' => $site, 'service' => $service, 'showcase' => $showcase, 'content' => $content, 'units' => $content->services($site)->firstWhere('id', $service->id)?->companies ?? collect(),
             'headerMenu' => $content->menu($site, 'header', false), 'footerMenu' => $content->menu($site, 'footer', false),
             'contact' => $site->resolvedContactDetails(),
         ]);
@@ -85,8 +87,38 @@ class DynamicPortalController extends Controller
             'site' => $site, 'page' => $page, 'company' => $site->company, 'content' => $content, 'preview' => $preview,
             'template' => $template, 'sections' => $content->sections($page, $preview), 'onePage' => $onePage,
             'clusters' => $onePage ? $content->onePageClusters($page, $preview) : [],
+            'productGallery' => $this->productGallery($site->company),
             'headerMenu' => $content->menu($site, 'header', $preview), 'footerMenu' => $content->menu($site, 'footer', $preview),
             'contact' => $site->resolvedContactDetails(),
         ])->withHeaders($preview ? ['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'private, no-store'] : []);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function productGallery(?Company $company): array
+    {
+        if (! $company) {
+            return [];
+        }
+
+        $directoryName = config('product_gallery.directories.'.$company->slug, $company->slug);
+        $directory = public_path('images/products/'.$directoryName);
+        if (! File::isDirectory($directory)) {
+            return [];
+        }
+
+        $excludedPhotos = config('product_gallery.exclude.'.$company->slug, []);
+        $photos = array_values(array_filter(
+            File::files($directory),
+            fn (SplFileInfo $file): bool => strtolower($file->getExtension()) === 'webp'
+                && ! in_array($file->getFilename(), $excludedPhotos, true),
+        ));
+        usort($photos, fn (SplFileInfo $left, SplFileInfo $right): int => strnatcasecmp($left->getFilename(), $right->getFilename()));
+
+        return array_map(
+            fn (SplFileInfo $file): string => 'images/products/'.$directoryName.'/'.$file->getFilename(),
+            $photos,
+        );
     }
 }
